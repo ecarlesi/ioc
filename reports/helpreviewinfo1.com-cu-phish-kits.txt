@@ -1,0 +1,114 @@
+# IoC Report — helpreviewinfo1.com (Adventure CU + Dow Credit Union + Tinker FCU phishing kits)
+**Date:** 2026-12-13
+**Kits analysed:** three credential + OTP harvesting kits, "Adventure  CU", "Dow Credit Union" and "TFCU New" (Tinker Federal Credit Union)
+**Host:** helpreviewinfo1.com (kit archives: hxxps://helpreviewinfo1[.]com/Adventure%20%20CU.zip, hxxps://helpreviewinfo1[.]com/Dow%20Credit%20Union.zip, hxxps://helpreviewinfo1[.]com/TFCU%20New.zip)
+**Purpose:** Threat-intelligence sharing
+
+---
+
+## Description
+
+An open directory on a domain registered the night before (2026-12-12) serves
+three zip archives. Each one is a complete phishing kit for a US credit union.
+Funnel, identical in all three: login page -> second login form (login2.php or
+error.php) -> OTP page (cod.php) -> "done" page. Every captured field is sent
+to Telegram with the victim IP, a lookup link, user agent and date.
+
+Same operator as the earlier "YBA" kits: bot token, chat ID and fallback email
+are identical to fdichelpsupport.com (2026-09-18) and secure247-online.com
+(2026-10-02), and the same bot already appears here for the delivery domains
+securedscommunications.com, importantcommunications.com, viewaccountbalance(s).com,
+tempaccountbalance.org, tempviewaccount.biz and viewtempacc.com. "YBA" is a
+tenant/kit label, not a person. Kits are static analysis only; nothing was run.
+
+At analysis time the kits were NOT installed on the host: GET of
+/<kit>/login.php answered 404 for all three; only the archives were exposed.
+No victim data in the dump (Results/ holds configuration files only).
+
+Differences from the September/October kits: no Settings/ folder, no anti-bot
+engine, no @psyco_m licence key; only a crude .htaccess that answers 403 to
+requests with proxy headers. The Dow and TFCU archives carry leftovers of a
+saved Truist Bank page (processing/done_files/); Truist as a target is NOT
+established.
+
+Full write-up: Matrix workspace `analysis/helpreviewinfo1-cu-phish-kits_20261213/`.
+
+---
+
+## Credentials / Secrets (attacker's own — reproduced in full)
+
+| Type | Value | Source |
+|------|-------|--------|
+| Telegram bot token | `8587481198:AAGcMw91hPAL3p2ssgIyRUDiY-fRDExatLM` | `Results/Telegram.php` (identical in the 3 kits) |
+| Telegram chat ID | `5000006602` | `Results/Telegram.php` |
+| Bot identity (getMe, 2026-12-13) | id `8587481198`, `@joimeeienbot`, first_name `hime1j1j1` — **token LIVE** | Telegram API |
+| Webhook (getWebhookInfo, 2026-12-13) | none, 0 pending updates (getUpdates NOT run) | Telegram API |
+| Operator fallback email | `yba.boss@aol.com` | `Results/Email.php` (channel disabled, `$Email='no'`) |
+| Mail From headers | `ybaboss@yba.com` (login), `yoloby@yba.com` (OTP), display name `YBA` | `processing/*.php` |
+
+---
+
+## Network Indicators
+
+| Type | Value | Role |
+|------|-------|------|
+| URL | `https://helpreviewinfo1.com/Adventure%20%20CU.zip` | Kit archive, 4.6MB |
+| URL | `https://helpreviewinfo1.com/Dow%20Credit%20Union.zip` | Kit archive, 6.8MB |
+| URL | `https://helpreviewinfo1.com/TFCU%20New.zip` | Kit archive, 4.7MB |
+| Domain | `helpreviewinfo.com` | Name-pattern sibling (registered 2026-12-12, Key-Systems, Cloudflare). NOT verified as related. |
+| Exfil API | `https://api.telegram.org/bot<token>/sendMessage` | `SendHits()` in func.php |
+
+---
+
+## Delivery / hosting
+
+```
+helpreviewinfo1.com   88.214.59.145   (AS206996; registered 2026-12-12T23:10:48Z, registrar Hostinger operations UAB, nameservers orbit.dns-parking.com / horizon.dns-parking.com; open directory, HTTP 200; no other domain on the IP in Matrix)
+```
+
+urlscan.io submission (authorized, 2026-12-13): uuid
+`01a27116-c4f5-70e5-9515-764f19c364a8`, root URL only (result not read at the
+time of this report).
+
+---
+
+## Hashes (SHA-256)
+
+```
+325183e737147744fca044aa0eed481e0123cce581370c5b3fadaff83cba7dab  Adventure  CU.zip
+463ca8a3cb23f539a287fa76d040d5f5bb290e8d0a4082120039166959a13654  Dow Credit Union.zip
+becface9ec8690383d4d2ee1f08f796801070fe107ad98e90d928759853e9a2c  TFCU New.zip
+3de6f2e3b5f4ef433f79ed04f5d77319b1a40516b0ed3c2a8a7e6ec728d12206  func.php (identical in all three kits)
+```
+
+---
+
+## Impersonated brands
+
+```
+Adventure Credit Union          -> online.adventurecu.org (real site; favicon hot-linked)
+Dow Credit Union                -> ob.dowcreditunion.org (real site; logo hot-linked)
+Tinker Federal Credit Union     -> tinkerfcu.org (real site)
+```
+
+---
+
+## TTPs
+
+- Credential + OTP capture with a "double login" (second form shown after the
+  first submission) to get two chances at a typo-free password.
+- Real bank pages saved and re-hosted; some assets hot-linked from the bank.
+- Exfiltration only through a Telegram bot shared by many delivery domains;
+  the bot token and chat ID outlast any single domain.
+- Delivery domains are rotated and kits are published as zip archives in
+  open directories.
+
+---
+
+## Recommended actions
+
+- Report helpreviewinfo1.com / 88.214.59.145 to Hostinger (abuse-tracker@hostinger.com).
+- Report bot @joimeeienbot (8587481198) to Telegram; report yba.boss@aol.com to AOL.
+- Notify Adventure Credit Union, Dow Credit Union and Tinker Federal Credit Union
+  (and NCUA / FS-ISAC).
+- Monitor new domains serving these hashes or using the same bot token.
