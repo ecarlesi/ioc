@@ -131,6 +131,10 @@
       "name": "wp-pivot-malware-loader"
     },
     {
+      "file": "reports/proposdocalreview.com-docusign-voidproxy.txt",
+      "name": "proposdocalreview.com-docusign-voidproxy"
+    },
+    {
       "file": "reports/zhostz.com-invite-viewer-followup.txt",
       "name": "zhostz.com-invite-viewer-followup"
     },

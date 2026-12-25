@@ -1,0 +1,59 @@
+# IoC Report - proposdocalreview.com DocuSign phishing kit ("voidProxy")
+**Date:** 2026-12-25
+**Kit:** https://proposdocalreview.com/review/dec.zip
+**Purpose:** Threat-intelligence sharing
+
+---
+
+## Description
+
+PHP front end of a DocuSign-themed phishing kit, found in an open directory.
+The lure page and the victim redirect come from a remote API; captured data is
+sent to a Telegram bot with the header [voidProxy]. The label and the nip.io
+API host are consistent with the VoidProxy AitM service described by Okta
+(https://sec.okta.com/articles/uncloakingvoidproxy/); this is not confirmed,
+no proxy code is in the archive. Static analysis only.
+
+---
+
+## Files (SHA-256)
+
+9da87eb765aa94792bd2de99e9d2aa7ea51bff29e388c115bb3eace2b4c9ca57  dec.zip
+4e4cfc43033c4d3c5f31db84c742ad8e9d9927fd885f60c97a4c9d9f62264c7c  oct/index.php
+9334edda22404f319398c10a5579379bdfd961dc587592f0f3716991da39e847  oct/config.php
+8e0d073a6ce1da03dce90aaa6d527243f0654792adb4323a5794baa241f79e4e  oct/email.php
+
+---
+
+## Network indicators
+
+proposdocalreview.com (111.90.156.80)   kit host, registered 2026-12-24, Mat Bao
+https://proposdocalreview.com/review/oct/        deployed kit
+https://proposdocalreview.com/review/dec.zip     kit archive
+ee296f12404d1f5c.171b7cee.nip.io (23.27.124.238)  API host
+http://ee296f12404d1f5c.171b7cee.nip.io/b9pna5ly/api/external/access  API endpoint
+https://webmailhomepage.es/RFP/oct               redirect target of email.php
+
+---
+
+## Credentials / secrets
+
+6087631255:AAEZ3WVc7VkW9m4F4EnJFxoOPElO0RlKz30   Telegram bot token (not tested)
+1470443766                                       Telegram chat id
+b2a64acad29f4e29c376b500d62dce                   API bearer token
+b9pna5ly                                         API path prefix
+
+---
+
+## URL parameters
+
+email=<plain or base64>   email.php
+e=<plain or base64>       index.php, fills ##EMAIL## in the lure page
+
+---
+
+## MITRE ATT&CK
+
+T1566.002 Spearphishing Link (assumed, no delivery email seen)
+T1656     Impersonation (DocuSign page name)
+T1567     Exfiltration Over Web Service (Telegram)
