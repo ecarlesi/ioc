@@ -95,6 +95,10 @@
       "name": "chancegagne.xyz-be-banks-phish"
     },
     {
+      "file": "reports/diveior.lol-divar-android-phish.txt",
+      "name": "diveior.lol-divar-android-phish"
+    },
+    {
       "file": "reports/fdichelpsupport.com-bank-phish.txt",
       "name": "fdichelpsupport.com-bank-phish"
     },
@@ -123,16 +127,16 @@
       "name": "lintal.co-corporacionbi-luxproject"
     },
     {
+      "file": "reports/proposdocalreview.com-docusign-voidproxy.txt",
+      "name": "proposdocalreview.com-docusign-voidproxy"
+    },
+    {
       "file": "reports/simulecxtcontrate.web.id.txt",
       "name": "simulecxtcontrate.web.id"
     },
     {
       "file": "reports/wp-pivot-malware-loader.txt",
       "name": "wp-pivot-malware-loader"
-    },
-    {
-      "file": "reports/proposdocalreview.com-docusign-voidproxy.txt",
-      "name": "proposdocalreview.com-docusign-voidproxy"
     },
     {
       "file": "reports/zhostz.com-invite-viewer-followup.txt",

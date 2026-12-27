@@ -1,0 +1,72 @@
+# IoC Report - diveior.lol Divar-themed Android dropper and card phishing
+**Date:** 2026-12-27
+**Kit:** https://diveior.lol/Divar.zip (also https://diveior.lol/D.zip)
+**Purpose:** Threat-intelligence sharing
+
+---
+
+## Description
+
+Persian-language campaign found in an open directory: a fake "your Divar ad is
+suspended" page serving an Android APK with SMS permissions, a clone of the
+Behpardakht Mellat payment page in the kit archive, and fake wedding-invitation
+and Yalda-subsidy pages. Data goes to Telegram. Static analysis only.
+
+---
+
+## Files (SHA-256)
+
+850b5a885aa709ed085ab9242beef2ec4f2302df47b77a049f4cb815f70d7284  Divar.apk served at /D/ (com.sky.tools2)
+4df17a43edbca695a5c934629982302c2b1aa4bbfd782ecd2d85a6099b931f97  Divar.apk inside Divar.zip (com.learnsphere.pathfinder)
+1ff07fbf9e022d0b73c596cf001bf0fce6ab66620a834b7f9d5f6940c0bfd4c1  Divar.apk inside D.zip (com.champlinapp)
+b420cb1948a873200a28fffd0451f76e2a153be9266da21b0dfbc2bc4301db58  Divar.zip
+74711fa7b1b2b8eb020f7df6079d99524694a9d2c66286c2fcd3e6640f1c8575  D.zip
+
+---
+
+## Network indicators
+
+diveior.lol (185.198.59.26, shared hosting)   registered 2026-12-24, Ultahost
+erodive.lol                                   registered 2026-12-07, earlier domain of the same kit
+https://diveior.lol/D/Divar.apk               APK download
+https://diveior.lol/D/app                     fake Divar identity check, URL found in the APK
+https://diveior.lol/C/  /Ca/  /Y/             invitation and subsidy lures
+https://diveior.lol/D/bot.php                 Telegram webhook (APK upload)
+https://mail.erodive.lol/Y/bot.php            Telegram webhook
+https://buckridge-c2b8d-default-rtdb.asia-southeast1.firebasedatabase.app   APKs inside the archives
+Firebase project my-alderx-project (sender id 247756146223)                 served APK
+
+---
+
+## Telegram (getMe checked 2026-12-27)
+
+9115439478:AAH--ysZHaQzcJV0R0rPj4WoIbryxokS-C8  chat -1005686024787  live  @divvvrbot (card data)
+7718350810:AAE6kQ5XLUqdi-bd38c9HZLVQaGH32TIeDs  chat -1003032101282  live  @Jejjtjtbot
+9161080453:AAHAvc5bPGgDdC5xzIgMYCGYxhpdlL1mSn0  chat -1005739685623  live  @Newuswerbot (/C/)
+8583967216:AAG8O9e8Mp7kT99JNbxV4rPByKDb7drBKos  chat -1002322614768  live  @Hejritittbot (/Ca/)
+9268933107:AAEBfFT13Dvuz-s91WCL3UAM8eE4hXmpim4  admin 7522500414     dead  /config.json
+
+Accounts that created the exfiltration chats (not an identification of a person):
+@camel_4 (8437023026), @montiogo (6333115170), @rw_tom (7522500414)
+
+---
+
+## Related, link to this campaign NOT proven
+
+teryaknabi.top (143.14.59.239)   host configured in the two rade.* APKs
+91.107.135.87:15002              VLESS proxy embedded in the rade.click APK
+rade.help rade.click rade.lat (185.244.151.84)
+e12dlir.online e14dlir.online yadman.cfd (194.36.191.196)
+
+0b1ab1693ab078db19687b26cb21a5c9c779227b7282f5668ab4d90778d13f8f  rade.help/app.apk
+38223e87ee79ba7e739091c5b54be3c8021acbf46746cea7ca90ed20dba3d7e4  rade.click/app.apk
+9331b017bce9bbe2e9728c5eaa68f82e573ca099d0a47298e232a2077ab6aa1f  e12dlir.online/naft/V6.apk
+
+---
+
+## MITRE ATT&CK
+
+T1660     Phishing (Mobile)
+T1656     Impersonation (Divar, Behpardakht Mellat)
+T1636.004 Protected User Data: SMS Messages (inferred from permissions and components)
+T1567     Exfiltration Over Web Service (Telegram)
